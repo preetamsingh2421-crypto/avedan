@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>व्यक्ति पंजीकरण पोर्टल - ISHANT Technology</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+
+        body { background: #f0f4ff; color: #333; }
+
+        .topbar {
+            background: linear-gradient(90deg, #1565c0, #1e88e5);
+            color: #fff;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-circle {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: #fff; color: #1565c0;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold;
+        }
+
+        .page { max-width: 960px; margin: 16px auto 40px; padding: 0 12px; }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 16px;
+            margin-top: 8px;
+        }
+
+        .card h2 { font-size: 20px; margin-bottom: 8px; }
+
+        .info-box {
+            background: #fff8e1;
+            border-left: 4px solid #ffb300;
+            padding: 10px 12px;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        form label { display: block; margin: 8px 0 4px; font-size: 14px; }
+
+        form input, form select, form textarea {
+            width: 100%; padding: 8px;
+            border-radius: 6px; border: 1px solid #c5cae9;
+            font-size: 14px;
+        }
+
+        .form-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+        .form-group { flex: 1; min-width: 180px; }
+
+        .btn {
+            background: #1976d2; color: #fff;
+            border: none; padding: 10px 18px;
+            border-radius: 20px; cursor: pointer; font-size: 14px;
+            margin-top: 12px;
+        }
+
+        .btn-tab {
+            border-radius: 20px;
+            border: 1px solid #1565c0;
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 8px 14px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .btn-tab.active {
+            background: #1565c0;
+            color: #fff;
+        }
+
+        .wa-btn {
+            display:block;
+            margin-top:12px;
+            background:#25D366;
+            color:#fff;
+            padding:10px 18px;
+            text-align:center;
+            border-radius:20px;
+            text-decoration:none;
+            font-size:14px;
+            cursor:pointer;
+        }
+
+        .wa-btn.loading {
+            opacity: 0.7;
+            background:#128C7E;
+        }
+
+        .error-text {
+            color: red;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+        th, td {
+            border: 1px solid #cfd8dc;
+            padding: 6px 8px;
+            text-align: left;
+        }
+
+        th {
+            background: #e3f2fd;
+            font-weight: bold;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f5f5f5;
+        }
+
+        .small {
+            font-size: 12px;
+            color: #555;
+        }
+
+        .tabs-row {
+            display:flex;
+            gap:10px;
+            margin-top:12px;
+            margin-bottom:4px;
+            flex-wrap:wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <div class="logo-circle">IT</div>
+        <div>यह पोर्टल इशांत टेक्नोलॉजी की तरफ से दिया जा रहा है।</div>
+    </div>
+
+    <div class="page">
+
+        <!-- Tabs -->
+        <div class="tabs-row">
+            <button id="tabForm" class="btn-tab active" onclick="showSection('formSection')">
+                व्यक्ति पंजीकरण
+            </button>
+            <button id="tabList" class="btn-tab" onclick="showSection('listSection')">
+                पंजीकरण की सूची
+            </button>
+        </div>
+
+        <!-- SECTION 1: व्यक्ति पंजीकरण -->
+        <div id="formSection" style="display:block;">
+            <div class="card">
+                <h2>व्यक्ति पंजीकरण फ़ॉर्म</h2>
+
+                <div class="info-box">
+                    <b>सूचना :</b> पंजीकरण के बाद जल्द ही संपर्क किया जाएगा।
+                </div>
+
+                <form id="vyaktiForm">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>व्यक्ति का नाम *</label>
+                            <input type="text" id="workerName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>जन्म तिथि *</label>
+                            <input type="date" id="dob" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>आधार नंबर *</label>
+                            <input type="text"
+                                   id="aadhaar"
+                                   maxlength="12"
+                                   placeholder="आपके आधार से रजिस्टर्ड मोबाइल नंबर पर जल्द ही ओटीपी भेजी जाएगी।"
+                                   oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,12);"
+                                   required>
+                            <small id="aadhaarMsg" class="error-text"></small>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>मोबाइल नंबर *</label>
+                            <input type="tel"
+                                   id="mobile"
+                                   maxlength="10"
+                                   oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10);"
+                                   required>
+                            <small id="mobileMsg" class="error-text"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>तहसील *</label>
+                            <select id="tehsil" required>
+                                <option value="">तहसील चुनें</option>
+                                <option>नवाबगंज</option>
+                                <option>फतेहपुर</option>
+                                <option>रामसनेहीघाट</option>
+                                <option>हैदरगढ़</option>
+                                <option>रामनगर</option>
+                                <option>सिरौली</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>ब्लॉक *</label>
+                            <select id="block" required>
+                                <option value="">ब्लॉक चुनें</option>
+                                <option>बंकी</option>
+                                <option>मसौली</option>
+                                <option>देवा</option>
+                                <option>हरख</option>
+                                <option>फतेहपुर</option>
+                                <option>हैदरगढ़</option>
+                                <option>दरियाबाद</option>
+                                <option>सूरतगंज</option>
+                                <option>सिद्धौर</option>
+                                <option>पूरे डलई</option>
+                                <option>निन्दूरा</option>
+                                <option>त्रिवेदीगंज</option>
+                                <option>रामनगर</option>
+                                <option>सिरौली ग़ौसपुर</option>
+                                <option>बनीकोडर</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>पिन कोड *</label>
+                            <input type="text"
+                                   id="pincode"
+                                   required
+                                   maxlength="6"
+                                   oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6);">
+                        </div>
+
+                        <div class="form-group">
+                            <label>पोस्ट *</label>
+                            <input type="text" id="post" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>पंचायत *</label>
+                            <input type="text" id="panchayat" required>
+                        </div>
+
+                        <div class="form-group" style="flex:2;">
+                            <label>पूरा पता *</label>
+                            <textarea id="address" rows="3" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>आवेदक का नाम *</label>
+                            <input type="text"
+                                   id="applicantName"
+                                   placeholder="ASHA / AWW / BC / PANCHAYAT SAHAYAK / OTHER"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>आवेदक मोबाइल नंबर *</label>
+                            <input type="tel"
+                                   id="applicantMobile"
+                                   maxlength="10"
+                                   oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10);"
+                                   required>
+                        </div>
+                    </div>
+
+                    <button class="btn" type="submit">पंजीकरण सबमिट करें</button>
+
+                    <a id="wa1" class="wa-btn">WhatsApp पर भेजें (9454238343)</a>
+                    <a id="wa2" class="wa-btn">WhatsApp पर भेजें (9569615494)</a>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- SECTION 2: पंजीकरण की सूची -->
+        <div id="listSection" style="display:none;">
+            <div class="card">
+                <h2>पंजीकरण की सूची</h2>
+                <div class="info-box small">
+                    यह लिस्ट आपके Google Sheet से ऑटोमैटिक आएगी।
+                </div>
+
+                <button class="btn" type="button" onclick="loadListFromSheet()">लिस्ट लोड करें</button>
+
+                <div style="overflow-x:auto;">
+                    <table id="listTable">
+                        <thead>
+                            <tr>
+                                <th>क्रम सं.</th>
+                                <th>व्यक्ति का नाम</th>
+                                <th>DOB</th>
+                                <th>आधार नंबर</th>
+                                <th>मोबाइल नंबर</th>
+                                <th>पता</th>
+                                <th>आवेदक का नाम</th>
+                                <th>आवेदक मोबाइल</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- डेटा JS से आएगा -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div> <!-- .page -->
+
+<script>
+/*
+   Sheet URL (सिर्फ जानकारी के लिए):
+   https://docs.google.com/spreadsheets/d/1V3-C-JIb7kurPuQVZeNX67Hs09BQk5jS1ZLA6OhVLTE/edit
+*/
+
+/* --------- IMPORTANT URLs ---------- */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxAqUQ5lwlQ5SMFjbnEnkOOI4lbB6Df0_HPhZGaYAR0ks1FZKL1JsMBmOQC9z9xSpBl/exec";
+/* Apps Script का doGet() CSV दे रहा है, इसलिए उसी URL को हम list के लिए भी यूज़ कर रहे हैं */
+const SHEET_CSV_URL = SCRIPT_URL;
+
+/* ------- TABS / SECTION SWITCH ------- */
+function showSection(sectionId) {
+    document.getElementById("formSection").style.display = "none";
+    document.getElementById("listSection").style.display = "none";
+
+    document.getElementById(sectionId).style.display = "block";
+
+    document.getElementById("tabForm").classList.remove("active");
+    document.getElementById("tabList").classList.remove("active");
+
+    if (sectionId === "formSection") {
+        document.getElementById("tabForm").classList.add("active");
+    } else {
+        document.getElementById("tabList").classList.add("active");
+    }
+}
+
+/* ------- LOCAL STORAGE HELPER ------- */
+function getSavedRecords() {
+    return JSON.parse(localStorage.getItem("savedRecords") || "[]");
+}
+
+function saveRecord(aadhaar, mobile) {
+    const records = getSavedRecords();
+    records.push({ aadhaar: aadhaar, mobile: mobile });
+    localStorage.setItem("savedRecords", JSON.stringify(records));
+}
+
+/* ------- DUPLICATE CHECK FUNCTIONS ------- */
+function checkDuplicateAadhaar() {
+    const aadhaar = document.getElementById("aadhaar").value;
+    const msg = document.getElementById("aadhaarMsg");
+    msg.textContent = "";
+
+    if (aadhaar.length < 12) return false;
+
+    const records = getSavedRecords();
+    const exists = records.some(r => r.aadhaar === aadhaar);
+
+    if (exists) {
+        msg.textContent = "❌ यह आधार नंबर पहले से मौजूद है!";
+    }
+
+    return exists;
+}
+
+function checkDuplicateMobile() {
+    const mobile = document.getElementById("mobile").value;
+    const msg = document.getElementById("mobileMsg");
+    msg.textContent = "";
+
+    if (mobile.length < 10) return false;
+
+    const records = getSavedRecords();
+    const exists = records.some(r => r.mobile === mobile);
+
+    if (exists) {
+        msg.textContent = "❌ यह मोबाइल नंबर पहले से मौजूद है!";
+    }
+
+    return exists;
+}
+
+document.getElementById("aadhaar").addEventListener("input", checkDuplicateAadhaar);
+document.getElementById("mobile").addEventListener("input", checkDuplicateMobile);
+
+/* ------- FORM SUBMIT -> Apps Script + Sheet ------- */
+document.getElementById("vyaktiForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const aadhaar = document.getElementById("aadhaar").value;
+    const mobile  = document.getElementById("mobile").value;
+
+    const aadhaarExists = checkDuplicateAadhaar();
+    const mobileExists  = checkDuplicateMobile();
+
+    if (aadhaarExists || mobileExists) {
+        alert("❌ यह आधार/मोबाइल पहले से मौजूद है, दोबारा पंजीकरण नहीं किया जा सकता।");
+        return;
+    }
+
+    // Apps Script को भेजने वाला डेटा (Sheet वाले कॉलम के हिसाब से)
+    const payload = {
+        workerName: document.getElementById("workerName").value,
+        dob:        document.getElementById("dob").value,
+        aadhaar:    aadhaar,
+        mobile:     mobile,
+        tahsil:     document.getElementById("tehsil").value,
+        block:      document.getElementById("block").value,
+        pincode:    document.getElementById("pincode").value,
+        post:       document.getElementById("post").value,
+        panchayat:  document.getElementById("panchayat").value,
+        address:    document.getElementById("address").value,
+        applicantName:   document.getElementById("applicantName").value,
+        applicantMobile: document.getElementById("applicantMobile").value
+    };
+
+    try {
+        const res = await fetch(SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify(payload),
+            headers: { "Content-Type": "application/json" }
+        });
+
+        const data = await res.json();
+        if (data.status === "success") {
+            saveRecord(aadhaar, mobile);
+            alert("✅ आपका  पंजीकरण कर लिया गया है  JALD HI APKE AADHAR PR OTP BHEJ KR AADHAR STYAPAN KIYA JAYEGA  THANKYOU");
+        } else {
+            alert("❌ Sheet में सेव करने में समस्या: " + (data.message || ""));
+        }
+    } catch (err) {
+        console.error(err);
+        alert("❌ सर्वर से कनेक्ट नहीं हो पाया। बाद में फिर कोशिश करें।");
+    }
+});
+
+/* ------- WHATSAPP DATA ------- */
+function getFormData() {
+    return (
+        "*व्यक्ति पंजीकरण विवरण*\n\n" +
+        "👤 नाम: " + workerName.value + "\n" +
+        "📅 जन्म तिथि: " + dob.value + "\n" +
+        "🪪 आधार नंबर: " + aadhaar.value + "\n" +
+        "📱 मोबाइल: " + mobile.value + "\n" +
+        "🏢 तहसील: " + tehsil.value + "\n" +
+        "🏘 ब्लॉक: " + block.value + "\n" +
+        "📮 पिनकोड: " + pincode.value + "\n" +
+        "🏤 पोस्ट: " + post.value + "\n" +
+        "🌐 पंचायत: " + panchayat.value + "\n" +
+        "📍 पता: " + address.value + "\n\n" +
+        "🙋‍♂️ आवेदक: " + applicantName.value + "\n" +
+        "📞 आवेदक मोबाइल: " + applicantMobile.value
+    );
+}
+
+function sendWhatsApp(number, btn) {
+    const aadhaarExists = checkDuplicateAadhaar();
+    const mobileExists  = checkDuplicateMobile();
+    if (aadhaarExists || mobileExists) {
+        alert("❌ यह आधार/मोबाइल पहले से मौजूद है, WhatsApp भेजने से पहले डेटा चेक करें।");
+        return;
+    }
+
+    btn.classList.add("loading");
+    btn.innerText = "Sending...";
+
+    setTimeout(() => {
+        const url = "https://wa.me/91" + number + "?text=" + encodeURIComponent(getFormData());
+        window.open(url, "_blank");
+        btn.classList.remove("loading");
+        btn.innerText = "WhatsApp पर भेजें (" + number + ")";
+    }, 800);
+}
+
+wa1.onclick = () => sendWhatsApp("9454238343", wa1);
+wa2.onclick = () => sendWhatsApp("9569615494", wa2);
+
+/* ------- आवेदन लिस्ट – Apps Script (CSV) से ------- */
+function loadListFromSheet() {
+    fetch(SHEET_CSV_URL)
+        .then(res => res.text())
+        .then(text => {
+            const rows = text.trim().split("\n");
+            const tbody = document.querySelector("#listTable tbody");
+            tbody.innerHTML = "";
+
+            // अगर पहली row header है और दिखानी है तो i=0 से शुरू कर सकते हैं
+            for (let i = 1; i < rows.length; i++) {
+                const cols = rows[i].split(",");
+
+                // हमारे Sheet में 13 कॉलम हैं, लेकिन HTML table में 8 ही दिखा रहे हैं
+                if (cols.length < 8) continue;
+
+                const tr = document.createElement("tr");
+
+                tr.innerHTML = `
+                    <td>${i}</td>
+                    <td>${cols[0]}</td>  <!-- workerName -->
+                    <td>${cols[1]}</td>  <!-- dob -->
+                    <td>${cols[2]}</td>  <!-- aadhaar -->
+                    <td>${cols[3]}</td>  <!-- mobile -->
+                    <td>${cols[9]}</td>  <!-- address (J column index 9) -->
+                    <td>${cols[10]}</td> <!-- applicantName -->
+                    <td>${cols[11]}</td> <!-- applicantMobile -->
+                `;
+
+                tbody.appendChild(tr);
+            }
+
+            if (rows.length <= 1) {
+                alert("शीट में कोई डेटा नहीं मिला।");
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            alert("लिस्ट लोड करने में समस्या आ रही है। Apps Script लिंक और पब्लिश सेटिंग चेक करें।");
+        });
+}
+</script>
+
+</body>
+</html>
